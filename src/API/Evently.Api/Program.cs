@@ -1,4 +1,6 @@
 using Evently.Api.Extensions;
+using Evently.Common.Application;
+using Evently.Common.Infrastructure;
 using Evently.Modules.Events.Infrastructure;
 using Microsoft.AspNetCore.OpenApi;
 using Scalar.AspNetCore;
@@ -18,6 +20,12 @@ internal static class Program
                     ? $"{jsonTypeInfo.Type.DeclaringType!.Name}{jsonTypeInfo.Type.Name}"
                     : OpenApiOptions.CreateDefaultSchemaReferenceId(jsonTypeInfo);
         });
+
+        builder.Services.AddApplication(
+            [Evently.Modules.Events.Application.AssemblyReference.Assembly],
+            builder.Configuration);
+
+        builder.Services.AddInfrastructure(builder.Configuration);
 
         builder.Services.AddEventsModule(builder.Configuration);
 

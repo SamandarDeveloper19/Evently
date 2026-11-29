@@ -7,6 +7,11 @@
   <Folder Name="/src/API/">
     <Project Path="src/API/Evently.Api/Evently.Api.csproj" />
   </Folder>
+  <Folder Name="/src/Common/">
+    <Project Path="src/Common/Evently.Common.Application/Evently.Common.Application.csproj" Id="d1285092-ed0a-4b94-9a2a-51fe5027fb17" />
+    <Project Path="src/Common/Evently.Common.Domain/Evently.Common.Domain.csproj" Id="8d612460-b688-4f67-9fd6-4f79d0f82ae6" />
+    <Project Path="src/Common/Evently.Common.Infrastructure/Evently.Common.Infrastructure.csproj" Id="e47a7388-653c-45ab-b739-ba7ae3cefca4" />
+  </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Events/">
     <Project Path="src/Modules/Events/Evently.Modules.Events.Application/Evently.Modules.Events.Application.csproj" Id="9f6d91ea-5222-44bb-ac43-7a685b960e17" />
