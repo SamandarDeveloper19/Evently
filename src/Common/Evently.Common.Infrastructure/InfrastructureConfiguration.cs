@@ -1,11 +1,14 @@
-﻿using Evently.Common.Application.Clock;
+﻿using Evently.Common.Application.Caching;
+using Evently.Common.Application.Clock;
 using Evently.Common.Application.Data;
+using Evently.Common.Infrastructure.Caching;
 using Evently.Common.Infrastructure.Clock;
 using Evently.Common.Infrastructure.Data;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
+using StackExchange.Redis;
 
 namespace Evently.Common.Infrastructure;
 
@@ -23,6 +26,14 @@ public static class InfrastructureConfiguration
         services.AddScoped<IDbConnectionFactory, DbConnectionFactory>();
 
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
+
+        IConnectionMultiplexer connectionMultiplexer = ConnectionMultiplexer.Connect(configuration.GetConnectionString("Redis")!);
+        services.TryAddSingleton(connectionMultiplexer);
+
+        services.AddStackExchangeRedisCache(options =>
+            options.ConnectionMultiplexerFactory = () => Task.FromResult(connectionMultiplexer));
+
+        services.AddSingleton<ICacheService, CacheService>();
 
         return services;
     }
