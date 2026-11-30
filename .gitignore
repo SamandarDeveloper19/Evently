@@ -482,3 +482,4 @@ $RECYCLE.BIN/
 *.swp
 /src/API/Evently.Api/appsettings.Development.json
 /.containers/
+/src/API/Evently.Api/modules.events.Development.json

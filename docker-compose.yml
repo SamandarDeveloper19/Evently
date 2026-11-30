@@ -28,3 +28,13 @@ services:
       interval: 3s
       timeout: 3s
       retries: 5
+
+  evently.seq:
+    image: datalust/seq:latest
+    container_name: Evently.Seq
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_FIRSTRUN_ADMINPASSWORD=admin
+    ports:
+      - 5341:5341
+      - 8081:80

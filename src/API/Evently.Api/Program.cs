@@ -4,6 +4,7 @@ using Evently.Common.Infrastructure;
 using Evently.Modules.Events.Infrastructure;
 using Microsoft.AspNetCore.OpenApi;
 using Scalar.AspNetCore;
+using Serilog;
 
 namespace Evently.Api;
 
@@ -12,6 +13,8 @@ internal static class Program
     public static void Main(string[] args)
     {
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+        builder.Host.UseSerilog((context, loggerConfig) => loggerConfig.ReadFrom.Configuration(context.Configuration));
 
         builder.Services.AddOpenApi(options =>
         {
@@ -27,6 +30,8 @@ internal static class Program
 
         builder.Services.AddInfrastructure(builder.Configuration);
 
+        builder.Configuration.AddModuleConfiguration(["events"]);
+
         builder.Services.AddEventsModule(builder.Configuration);
 
         WebApplication app = builder.Build();
@@ -40,6 +45,8 @@ internal static class Program
         }
 
         EventsModule.MapEndpoints(app);
+
+        app.UseSerilogRequestLogging();
 
         app.Run();
     }
