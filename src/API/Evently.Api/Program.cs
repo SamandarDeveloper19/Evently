@@ -2,6 +2,7 @@ using Evently.Api.Extensions;
 using Evently.Api.Middleware;
 using Evently.Common.Application;
 using Evently.Common.Infrastructure;
+using Evently.Common.Presentation.Endpoints;
 using Evently.Modules.Events.Infrastructure;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -35,7 +36,7 @@ internal static class Program
             builder.Configuration);
 
         string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
-        string redisConnectionString = builder.Configuration.GetConnectionString("Redis")!;
+        string redisConnectionString = builder.Configuration.GetConnectionString("Cache")!;
 
         builder.Services.AddInfrastructure(
             databaseConnectionString,
@@ -59,7 +60,7 @@ internal static class Program
             app.ApplyMigrations();
         }
 
-        EventsModule.MapEndpoints(app);
+        app.MapEndpoints();
 
         app.MapHealthChecks("/health", new HealthCheckOptions
         {

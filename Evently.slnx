@@ -11,6 +11,7 @@
     <Project Path="src/Common/Evently.Common.Application/Evently.Common.Application.csproj" Id="d1285092-ed0a-4b94-9a2a-51fe5027fb17" />
     <Project Path="src/Common/Evently.Common.Domain/Evently.Common.Domain.csproj" Id="8d612460-b688-4f67-9fd6-4f79d0f82ae6" />
     <Project Path="src/Common/Evently.Common.Infrastructure/Evently.Common.Infrastructure.csproj" Id="e47a7388-653c-45ab-b739-ba7ae3cefca4" />
+    <Project Path="src/Common/Evently.Common.Presentation/Evently.Common.Presentation.csproj" Id="7cff5bfa-7106-481a-9f3f-1738303572c7" />
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Events/">
