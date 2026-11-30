@@ -1,4 +1,5 @@
 using Evently.Api.Extensions;
+using Evently.Api.Middleware;
 using Evently.Common.Application;
 using Evently.Common.Infrastructure;
 using Evently.Modules.Events.Infrastructure;
@@ -15,6 +16,9 @@ internal static class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
         builder.Host.UseSerilog((context, loggerConfig) => loggerConfig.ReadFrom.Configuration(context.Configuration));
+
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+        builder.Services.AddProblemDetails();
 
         builder.Services.AddOpenApi(options =>
         {
@@ -47,6 +51,8 @@ internal static class Program
         EventsModule.MapEndpoints(app);
 
         app.UseSerilogRequestLogging();
+
+        app.UseExceptionHandler();
 
         app.Run();
     }
