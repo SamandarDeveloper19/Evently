@@ -3,6 +3,8 @@ using Evently.Api.Middleware;
 using Evently.Common.Application;
 using Evently.Common.Infrastructure;
 using Evently.Modules.Events.Infrastructure;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.OpenApi;
 using Scalar.AspNetCore;
 using Serilog;
@@ -32,9 +34,18 @@ internal static class Program
             [Evently.Modules.Events.Application.AssemblyReference.Assembly],
             builder.Configuration);
 
-        builder.Services.AddInfrastructure(builder.Configuration);
+        string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
+        string redisConnectionString = builder.Configuration.GetConnectionString("Redis")!;
+
+        builder.Services.AddInfrastructure(
+            databaseConnectionString,
+            redisConnectionString);
 
         builder.Configuration.AddModuleConfiguration(["events"]);
+
+        builder.Services.AddHealthChecks()
+            .AddNpgSql(databaseConnectionString)
+            .AddRedis(redisConnectionString);
 
         builder.Services.AddEventsModule(builder.Configuration);
 
@@ -49,6 +60,11 @@ internal static class Program
         }
 
         EventsModule.MapEndpoints(app);
+
+        app.MapHealthChecks("/health", new HealthCheckOptions
+        {
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+        });
 
         app.UseSerilogRequestLogging();
 
