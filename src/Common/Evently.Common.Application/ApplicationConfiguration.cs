@@ -20,8 +20,8 @@ public static class ApplicationConfiguration
             config.LicenseKey = configuration["MediatR:LicenseKey"];
 
             config.AddOpenBehavior(typeof(ExceptionHandlingPipelineBehavior<,>));
-
             config.AddOpenBehavior(typeof(RequestLoggingPipelineBehavior<,>));
+            config.AddOpenBehavior(typeof(ValidationPipelineBehavior<,>));
         });
 
         services.AddValidatorsFromAssemblies(moduleAssemblies, includeInternalTypes: true);
