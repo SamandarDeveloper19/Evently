@@ -20,6 +20,12 @@
     <Project Path="src/Modules/Events/Evently.Modules.Events.Infrastructure/Evently.Modules.Events.Infrastructure.csproj" Id="83d2de63-9c2d-40d9-b668-d63a368374aa" />
     <Project Path="src/Modules/Events/Evently.Modules.Events.Presentation/Evently.Modules.Events.Presentation.csproj" Id="4ed41733-11df-46db-bdf6-0b016a1cf5c8" />
   </Folder>
+  <Folder Name="/src/Modules/Users/">
+    <Project Path="src/Modules/Users/Evently.Modules.Users.Application/Evently.Modules.Users.Application.csproj" Id="dd26c8bd-8838-4265-8c09-bb495c29856e" />
+    <Project Path="src/Modules/Users/Evently.Modules.Users.Domain/Evently.Modules.Users.Domain.csproj" Id="e2bfccc0-379c-4a41-877a-411dca06fdd1" />
+    <Project Path="src/Modules/Users/Evently.Modules.Users.Infrastructure/Evently.Modules.Users.Infrastructure.csproj" Id="26bc7c41-bfe5-40a8-82e5-756c301a2374" />
+    <Project Path="src/Modules/Users/Evently.Modules.Users.Presentation/Evently.Modules.Users.Presentation.csproj" Id="4faf90af-10af-49f7-a9aa-dc9d4da84ce5" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
