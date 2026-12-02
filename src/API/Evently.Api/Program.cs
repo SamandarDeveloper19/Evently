@@ -4,6 +4,7 @@ using Evently.Common.Application;
 using Evently.Common.Infrastructure;
 using Evently.Common.Presentation.Endpoints;
 using Evently.Modules.Events.Infrastructure;
+using Evently.Modules.Ticketing.Infrastructure;
 using Evently.Modules.Users.Infrastructure;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -34,7 +35,8 @@ internal static class Program
 
         builder.Services.AddApplication([
             Evently.Modules.Events.Application.AssemblyReference.Assembly,
-            Evently.Modules.Users.Application.AssemblyReference.Assembly],
+            Evently.Modules.Users.Application.AssemblyReference.Assembly,
+            Evently.Modules.Ticketing.Application.AssemblyReference.Assembly],
             builder.Configuration);
 
         string databaseConnectionString = builder.Configuration.GetConnectionString("Database")!;
@@ -44,7 +46,7 @@ internal static class Program
             databaseConnectionString,
             redisConnectionString);
 
-        builder.Configuration.AddModuleConfiguration(["events", "users"]);
+        builder.Configuration.AddModuleConfiguration(["events", "users", "ticketing"]);
 
         builder.Services.AddHealthChecks()
             .AddNpgSql(databaseConnectionString)
@@ -52,6 +54,7 @@ internal static class Program
 
         builder.Services.AddEventsModule(builder.Configuration);
         builder.Services.AddUsersModule(builder.Configuration);
+        builder.Services.AddTicketingModule(builder.Configuration);
 
         WebApplication app = builder.Build();
 

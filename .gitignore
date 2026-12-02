@@ -484,3 +484,4 @@ $RECYCLE.BIN/
 /.containers/
 /src/API/Evently.Api/modules.events.Development.json
 /src/API/Evently.Api/modules.users.Development.json
+/src/API/Evently.Api/modules.ticketing.Development.json
