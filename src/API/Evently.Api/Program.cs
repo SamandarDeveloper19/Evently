@@ -43,6 +43,7 @@ internal static class Program
         string redisConnectionString = builder.Configuration.GetConnectionString("Cache")!;
 
         builder.Services.AddInfrastructure(
+            [TicketingModule.ConfigureConsumers],
             databaseConnectionString,
             redisConnectionString);
 
