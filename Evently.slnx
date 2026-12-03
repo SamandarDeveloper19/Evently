@@ -19,6 +19,7 @@
     <Project Path="src/Modules/Events/Evently.Modules.Events.Domain/Evently.Modules.Events.Domain.csproj" Id="3e73e536-becc-4e8b-a7e5-1c599b528f9e" />
     <Project Path="src/Modules/Events/Evently.Modules.Events.Infrastructure/Evently.Modules.Events.Infrastructure.csproj" Id="83d2de63-9c2d-40d9-b668-d63a368374aa" />
     <Project Path="src/Modules/Events/Evently.Modules.Events.Presentation/Evently.Modules.Events.Presentation.csproj" Id="4ed41733-11df-46db-bdf6-0b016a1cf5c8" />
+    <Project Path="src/Modules/Events/Evently.Modules.Events.PublicApi/Evently.Modules.Events.PublicApi.csproj" Id="0216d600-b5d3-424b-9fb0-ebff7d9a0fb1" />
   </Folder>
   <Folder Name="/src/Modules/Ticketing/">
     <Project Path="src/Modules/Ticketing/Evently.Modules.Ticketing.Application/Evently.Modules.Ticketing.Application.csproj" Id="ac113d9c-76d7-4ed8-aad6-af7fdf5be289" />
@@ -31,6 +32,7 @@
     <Project Path="src/Modules/Users/Evently.Modules.Users.Domain/Evently.Modules.Users.Domain.csproj" Id="e2bfccc0-379c-4a41-877a-411dca06fdd1" />
     <Project Path="src/Modules/Users/Evently.Modules.Users.Infrastructure/Evently.Modules.Users.Infrastructure.csproj" Id="26bc7c41-bfe5-40a8-82e5-756c301a2374" />
     <Project Path="src/Modules/Users/Evently.Modules.Users.Presentation/Evently.Modules.Users.Presentation.csproj" Id="4faf90af-10af-49f7-a9aa-dc9d4da84ce5" />
+    <Project Path="src/Modules/Users/Evently.Modules.Users.PublicApi/Evently.Modules.Users.PublicApi.csproj" Id="6667f1f6-813d-4379-b2dd-9738a618163a" />
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
