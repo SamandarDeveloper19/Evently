@@ -29,6 +29,20 @@ services:
       timeout: 3s
       retries: 5
 
+  evently.identity:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: Evently.Identity
+    command: start-dev #--import-realm
+    environment:
+      - KC_HEALTH_ENABLED=true
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    volumes:
+      - ./.containers/keycloak:/opt/keycloak/data
+      - ./.files:/opt/keycloak/data/import
+    ports:
+      - 18080:8080
+
   evently.seq:
     image: datalust/seq:latest
     container_name: Evently.Seq
